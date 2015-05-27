@@ -1,6 +1,6 @@
 #  Onikiri 2
 
-![Kanata pipeline viewer](wiki/Img/kanata.jpg)
+![Kanata pipeline viewer](https://raw.githubusercontent.com/wiki/onikiri/onikiri2/images/kanata.jpg)
 
 ##  What is Onikiri?
 *  Onikiri is a cycle-accurate processor simulator.

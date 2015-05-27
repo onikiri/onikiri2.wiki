@@ -1,9 +1,13 @@
 
 # はじめに
 
-![kanata 実行の様子](wiki/Img/kanata.jpg)
+![kanata 実行の様子](https://raw.githubusercontent.com/wiki/onikiri/onikiri2/images/kanata.jpg)
 
 * 鬼斬は cycle-accurate なプロセッサ・シミュレータです．
+* 簡単な紹介はこちら
+    * [SACSIS 2009 発表時のポスター](https://raw.githubusercontent.com/wiki/onikiri/onikiri2/images/sacsis-poster.pdf)
+    * 塩谷 亮太, 五島 正裕, 坂井 修一: プロセッサ・シミュレータ「鬼斬弐」の設計と実装, 先進的計算基盤システムシンポジウム SACSIS2009, pp. 120—121 (2009).
+
 
 # 更新情報
 
@@ -25,4 +29,12 @@
 * 2009/08/14 rev.3102 を公開．
 * 2009/07/29 rev.3092 を公開．
 * 2009/07/18 rev.3083 を公開．
+
+# 古いページについて
+
+* 過去の Wiki はこちら
+    * http://www.mtl.t.u-tokyo.ac.jp/~onikiri2/wiki/index.php
+* 現在 github 上の Wiki は工事中であるため，古い Wiki の方が情報が豊富です．
+* また，今後は github のページのみが更新され，順次以降していく予定です．
+
 
