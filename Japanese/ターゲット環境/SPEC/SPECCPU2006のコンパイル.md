@@ -44,11 +44,10 @@
 
 設定ファイルに次の行を追加
 
-# 例
+    # 例
     makeflags = -j 4
-
-# 「SPEC のwebサイトにアクセスしてバージョンチェックを行う」を無効にする
-
+    
+    # 「SPEC のwebサイトにアクセスしてバージョンチェックを行う」を無効にする
     check_version = no
 
 コンパイラの設定を変更(例)
@@ -93,7 +92,7 @@ benchspec/CPU2006/(ベンチマーク名)/Docs を参考にして各ベンチマ
     (csh) source ./cshrc
 
 # コンパイルと実行環境の作成 (makefileだけを作成するときは action=buildsetup とする)
-    runspec --config ichi.cfg --action runsetup --size test --tune base int fp
+    runspec --config ichi.cfg --action runsetup --size test --tune=base int fp
     runspec --config ichi.cfg --action runsetup --size train --tune=base int fp
     runspec --config ichi.cfg --action runsetup --size ref --tune=base int fp
 
