@@ -7,7 +7,7 @@
 * 簡単な紹介はこちら
     * [SACSIS 2009 発表時のポスター](https://raw.githubusercontent.com/wiki/onikiri/onikiri2/images/sacsis-poster.pdf)
     * 塩谷 亮太, 五島 正裕, 坂井 修一: プロセッサ・シミュレータ「鬼斬弐」の設計と実装, 先進的計算基盤システムシンポジウム SACSIS2009, pp. 120—121 (2009).
-
+* 問い合わせ，連絡先はこちら： onikiri.simulator _at_ gmail.com (_at_ を @ にしてください) 
 
 # 更新情報
 
