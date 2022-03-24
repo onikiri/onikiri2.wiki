@@ -4,9 +4,9 @@
 
 ## Pages
 
-* [Download](./Onikiri/Download.md)
-* [License Agreement](./Onikiri/License%20Agreement.md)
-* [Quickstart](./Onikiri/Quickstart.md)
+* [Download](Download)
+* [License Agreement](License%20Agreement)
+* [Quickstart](Quickstart)
 
 
 ##  What is Onikiri?
