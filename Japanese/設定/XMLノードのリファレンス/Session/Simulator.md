@@ -1,5 +1,5 @@
 # dst/設定/XMLノードのリファレンス/Session/Simulator.md
-# <Simulator> [#s2491b85]
+# <Simulator> 
 * <Simulator>では，シミュレーションに関わる設定を行う
     * シミュレーションを行う命令数やモード
     * シミュレーション対象となる各リソースの初期化パラメータや，生成個数，接続情報などの設定
@@ -7,36 +7,26 @@
 * <Simulator>は，以下のノードを持つ
 ```
 <Simulator Configuration='DefaultConfiguration'>
-```
-```
   <Configurations/>
-```
-```
   <Caches/>
-```
-```
   <System/>
-```
-```
   <TimeWheelBase/>
-```
-```
 <System>
 ```
 
-## @Configuration [#ua95876c]
+## @Configuration 
 * <Configurations> の子ノードのうち，使用するノードの名前を指定
 
-# <Configurations> [#zf908ca3]
+# <Configurations> 
     * シミュレーション対象となる各リソースの初期化パラメータや，生成個数，接続情報などの設定を行う
     * 詳細は[[仕様/その他/リソースの生成と接続]]を参照
 
-# <Caches> [#y899163f]
-## @FloatConversionLatency [#w7ce70f4]
+# <Caches> 
+## @FloatConversionLatency 
 * 整数<>浮動小数点の変換に必要なレイテンシを設定
 
-# <System> [#v52b67be]
-## @Mode [#l8587cba]
+# <System> 
+## @Mode 
 * 動作モードの指定を行う
     * Emulation
         * エミュレーションのみを行う
@@ -56,17 +46,17 @@
 のいずれかを指定
 ```
 
-## @SimulationCycles [#k7d22763]
+## @SimulationCycles 
 * シミュレーションを行うサイクル数を指定
 * 0であった場合は@SimulationInsnsが使用される
 
-## @SimulationInsns [#j1ab7b9e]
+## @SimulationInsns 
 * シミュレーションを行う命令数を指定
 * 0であった場合は@SimulationCyclesが使用される
 
-## @SkipInsns [#h2870876]
+## @SkipInsns 
 * @ModeがSimulation であった場合，ここで指定した命令数をEmulation によって実行したのち，@SimulationCyclesか@SimulationInsnsで指定した命令数のシミュレーションを行う
 
-# <TimeWheelBase> [#ec9af0a1]
-## @Size [#p83421bf]
+# <TimeWheelBase> 
+## @Size 
 * TimeWheelのサイズを指定

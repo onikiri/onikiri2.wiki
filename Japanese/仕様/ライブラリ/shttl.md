@@ -1,20 +1,20 @@
 # dst/仕様/ライブラリ/shttl.md
-# 概要 [#c4671f0f]
+# 概要 
 * ハードウェア構造のテンプレートライブラリ
 * 各クラスの構造は基本的にSTLを踏襲
     * iteratorの構造やメソッド名，アロケータなど
 
-# 定義 [#r67a1ddd]
-## SHTTL_DISABLE_DEBUG [#o4e4718b]
+# 定義 
+## SHTTL_DISABLE_DEBUG 
 定義されているとSHTTL_DEBUGの定義を行わない．
-## SHTTL_DEBUG [#dac5e8e6]
+## SHTTL_DEBUG 
 * 定義されていると，各種のアサートやチェックが有効化される．
 * デフォルトで定義される
 * 定義が外されると，tableやreplacementなどの純粋仮想関数は取り除かれる
     * これらは派生クラスでの定義を義務付けるためだけに存在するため，
-# コレクション [#jbfef2df]
+# コレクション 
 
-## array2d [#ia354d76]
+## array2d 
 可変長二次元配列（初期化時のみサイズ指定可能）
 
 * ファイル
@@ -23,8 +23,6 @@
 * 使用例
 ```
 array2d<int> a(row,col);
-```
-```
 a[0][0] = 0;
 ```
 
@@ -47,7 +45,7 @@ a[0][0] = 0;
     * const const_iterator  operator[] (const size_type r) const 
     * iterator  operator[] (const size_type r)
 
-## counter_array [#d75b98d7]
+## counter_array 
 カウンタの配列
 
 * ファイル
@@ -56,14 +54,8 @@ a[0][0] = 0;
 * 使い方
 ```
 counter_array<u8> c(3,3); // 3bitカウンタを3つ（カウンタ本体はu8型として確保）
-```
-```
 counter<u8> ci = c[0];
-```
-```
 ci++;
-```
-```
 ci.dec();
 ```
 
@@ -72,7 +64,7 @@ ci.dec();
     * counterはそのポインタを受け取り，操作を提供する
     * 指定した型よりも大きなビット数を指定すると例外を投げる
 
-## shttl_bitset [#v607b8c6]
+## shttl_bitset 
 stl互換の軽量bitset
 
 * ファイル
@@ -82,14 +74,12 @@ stl互換の軽量bitset
     * 現状，構造体が勝手に8バイトアラインされるため効果はない
 ```
 template<size_t N, class T = u64>
-```
-```
 class shttl_bitset
 ```
 
 * stlのbitsetを上書きしている部分は破棄
 
-## sd_container [#zc711b46]
+## sd_container 
 共有データ付きコンテナのベース
 
 * ファイル
@@ -114,68 +104,34 @@ class shttl_bitset
 
 ```
 struct shared_data
-```
-```
 {
-```
-```
    int size;
-```
-```
 };
-```
-```
 
-```
-```
 struct private_data
-```
-```
 {
-```
-```
    int data;
-```
-```
 };
-```
-```
 
-```
-```
 class A : public sd_ref<shared_data, private_data>
-```
-```
 {
-```
-```
 public:
-```
-```
   A(shared_data& sd, private_data& pd) : 
-```
-```
     sd_ref<shared_data, private_data>(sd,pd)
-```
-```
   {
-```
-```
   }
-```
-```
 };
 ```
 
 
 
-### sd_srray [#cda41de0]
+### sd_srray 
 共有データ付き配列
 
 * ファイル
     * sd_container.h
 
-### sd_list [#qc3596b1]
+### sd_list 
 共有データ付き配列
 
 * ファイル
@@ -183,7 +139,7 @@ public:
 
 
 
-## xbitset [#o5a4f73f]
+## xbitset 
 shttl_bitsetにfindを追加したもの．
 
 * ファイル
@@ -194,38 +150,38 @@ shttl_bitsetにfindを追加したもの．
     * サイズが3以下の場合は，find(0,0)は特殊な高速版が使用される
     * find(0,0)は，下位0ビット目から連続してビットが立っている数を数える操作に相当
 
-# テーブル [#j82846ea]
-## directmap_table [#lcbcd765]
+# テーブル 
+## directmap_table 
 ダイレクトマップなテーブル
 
 * ファイル
     * directmap_table.h
 
-## table [#pc8fc621]
+## table 
 各種テーブルの基底
 * ファイル
     * table.h
 
-## setassoc_table [#o7cc5ca3]
+## setassoc_table 
 セットアソシアティブなテーブル
 
 * ファイル
     * setassoc_table.h
 
-# ハッシュ [#bec1ff19]
+# ハッシュ 
 
-## hasher [#lc437ec7]
+## hasher 
 ハッシュの基底
 
 * ファイル
     * hasher.h
 
-## simple_hasher [#xccfd083]
+## simple_hasher 
 値をそのまま返すハッシュ
 
 * ファイル
     * simple_hasher.h
-## std_hasher [#vf669951]
+## std_hasher 
 基本的なハッシュ機構の実装．インデックスとオフセットのビット長を動的に指定．
 * ファイル
     * std_hasher.h
@@ -233,23 +189,17 @@ shttl_bitsetにfindを追加したもの．
 * 使い方
 ```
 std_hasher<u32> hash(4,2); // インデックスは4bit，オフセットは2bit
-```
-```
 
-```
-```
 u32 index = hash.index( addr );
-```
-```
 u32 tag   = hash.tag  ( addr );
 ```
 
-## static_off_hasher [#ce9e9eba]
+## static_off_hasher 
 オフセット長をテンプレート引数で指定．それ以外はstd_hasherと同じ
 
 * ファイル
     * static_off_hasher.h
-## double hasher [#i4eafb1e]
+## double hasher 
 pairを受け取るハッシュ機構?
 * index計算の際，secondでxorを取る
 ```
@@ -262,19 +212,13 @@ return ((p.first >> off_bit()) ^ p.second) & idx_mask();
 * 使い方
 ```
 double_hasher hash(4); // インデックスは4bit
-```
-```
 pair<u32,u32> addr;
-```
-```
 u32 index = hash.index( addr );
-```
-```
 u32 tag   = hash.tag  ( addr );
 ```
 
-# 要素 [#ycbee9e4]
-## counter [#kb879ba5]
+# 要素 
+## counter 
 カウンタ
 
 * ファイル
@@ -288,46 +232,46 @@ u32 tag   = hash.tag  ( addr );
         * operator--,operator++ 飽和させる
         * inc(),dec 例外を投げる
 
-# リプレースアルゴリズム [#naffa8e2]
-## replacement[#c51cd304]
+# リプレースアルゴリズム 
+## replacement
 リプレースアルゴリズムの基底．派生クラスで定義するべきメソッドの規定と定数の定義．
 * ファイル
     * replacement.h
 
-## sd_replacement,sd_replacement_array [#x7fe8256]
+## sd_replacement,sd_replacement_array 
 sd_containerを使用したreplacementのベースクラス．lruやnluで使用．
 
 * ファイル
     * sd_replacement.h
-## replacement_array[#c51cd304]
+## replacement_array
 リプレースアルゴリズムの配列の基底．派生クラスで定義するべきメソッドの規定と定数の定義．
 
 * ファイル
     * replacement.h
-## lru,lru_array [#h903e6d1]
+## lru,lru_array 
 LRUアルゴリズム
 
 * ファイル
     * lru.h
-## nlu,nlu_array [#q3a8cf30]
+## nlu,nlu_array 
 NLUアルゴリズム
 
 * ファイル
     * nlu.h
-# ユーティリティ [#e148846a]
-## shttl_types.h [#rb0f0935]
+# ユーティリティ 
+## shttl_types.h 
 基本型の定義
 
-## shttl_integrity_test.h [#q1dba5da]
+## shttl_integrity_test.h 
 SHTTLライブラリの動作チェックルーチン
 
-## bit.h [#q37d1e8e]
+## bit.h 
 ビットマスクや符号拡張など
-## integer.h [#e37fe871]
+## integer.h 
 * 与えたビットサイズに対し，それが収まる最小の整数型を定義する
 
-# その他 [#e22d9bd0]
-## 破棄 [#w37caa60]
+# その他 
+## 破棄 
 
 * 実装が不完全なため，一旦破棄
     * bit_vector
@@ -343,7 +287,7 @@ SHTTLライブラリの動作チェックルーチン
     * そもそもfifoによるリプレースアルゴリズム自体が不明
     * 実装も意味不明
 
-## アライメント設定が追加で必要なもの [#z3c3ea27]
+## アライメント設定が追加で必要なもの 
 構造体の配置設定を追加しないと，狙い通りに機能しない（改修予定）
 * shttl_bitset
 * counter

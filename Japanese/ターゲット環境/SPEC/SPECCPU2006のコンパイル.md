@@ -3,10 +3,10 @@
     * SPEC2006のISOイメージ : CPU2006v1.0.1.ISO
     * ターゲット環境用のクロスコンパイラ : gcc, g++, gfortran
 
-# 1.SPEC2006のインストール [#wb36ac14]
+# 1.SPEC2006のインストール 
 /home/ichi-h/work/cpu2006 にインストールする場合
 
-##  1.1 SPEC2006 のisoイメージをマウント [#c0c1a482]
+##  1.1 SPEC2006 のisoイメージをマウント 
 マウントポイントを dvd とする場合
 
     mkdir dvd
@@ -15,7 +15,7 @@
     exit
 
 
-##  1.2 インストール [#qa2a78b6]
+##  1.2 インストール 
 
     cd dvd
     ./install.sh
@@ -25,16 +25,16 @@
 その後インストール先のディレクトリを入力を要求されるので入力
 (ex. /home/ichi-h/work/cpu2006)
 
-##  1.3 アンマウント [#m5e31f31]
+##  1.3 アンマウント 
     su
     umount dvd
     exit
 
-##  1.4 入力ファイルの配置 [#l1b25f44]
+##  1.4 入力ファイルの配置 
 [[SPECベンチマークの入力データの配置]]を参照．
 
-#  2 SPEC2006のコンパイル [#b3cb4ebb]
-##  2.1 設定ファイルの作成 [#ya97b61d]
+#  2 SPEC2006のコンパイル 
+##  2.1 設定ファイルの作成 
 
 設定ファイルは /home/ichi-h/work/cpu2006/config に作成する。それっぽい設定ファイルをコピーしてベースにする。
 
@@ -83,7 +83,7 @@ benchspec/CPU2006/(ベンチマーク名)/Docs を参考にして各ベンチマ
     #  by default for unformatted files to be compatible with g77
     #  and most other compilers.
 
-##  2.2 コンパイル [#n41aef28]
+##  2.2 コンパイル 
 
     cd /home/ichi-h/work/cpu2006
     
@@ -102,15 +102,15 @@ benchspec/CPU2006/(ベンチマーク名)/run の下にディレクトリが作�
 
 入力ファイル等の実行環境は、 benchspec/CPU2006/(ベンチマーク名)/run に置かれる。
 
-##  2.3 clean [#bb57e8a4]
+##  2.3 clean 
 
     runspec --config ichi.cfg --action clean int fp
 
 
-#  3 ソースコードの改造 [#f422b98a]
+#  3 ソースコードの改造 
 
 benchspec/CPU2006/(ベンチマーク名)/src をそのまま改造するとエラーとなりビルドできないので以下の手順を踏む。
-##  3.1 ビルドディレクトリを作り改造 [#k1c02a4d]
+##  3.1 ビルドディレクトリを作り改造 
 例えば410.bwavesを改造したい時
 
     runspec --config ichi.cfg --fake --loose --size test --tune base bwaves
@@ -121,7 +121,7 @@ benchspec/CPU2006/410.bwaves/run に「build_(チューニング)_(アーキテ�
 
 この中にソースコードがあるのでこれを改造する。
 
-##  3.2 改造したソースコードのビルド [#nbb92580]
+##  3.2 改造したソースコードのビルド 
 まずビルドディレクトリに入る。
     specmake clean
     specmake
