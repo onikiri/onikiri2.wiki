@@ -1,7 +1,7 @@
-# dst/仕様/環境/ParamDB.md
+# ParamDB.md
 
 
-# 概要とか 
+## 概要とか 
 * ParamExchange～を目的に応じて継承する
     * ParamExchange
         * 通常はこれを使用
@@ -31,35 +31,35 @@
 
 * PhysicalResouceNode 継承クラスの場合，GetParamPath() やGetResultPath() によってパラメータのパスや出力のパスを得ることが出来る
     * 詳細は[[仕様/その他/リソースの生成と接続]]を参照
-# パスの指定方法 
+## パスの指定方法 
 * 基本的にはXPathを踏襲
 
-## 指定方法 
+### 指定方法 
 * '@～'でアトリビュートの取得が可能
 * '～[～]'で要素のインデックスを指定してアクセスが可能
 * 'count(～)'で要素数を取得
 
-## XPathとの差異 
+### XPathとの差異 
 * 要素のインデックスを指定する際は，1からではなく，0から始まる
 * countが，ロケーションステップの後に使える
 
-# DefaultParam.h 内で定義可能な組み込み属性 
-## PDB_Array 
+## DefaultParam.h 内で定義可能な組み込み属性 
+### PDB_Array 
 * この属性が有効になっているノードは，外部XMLで任意の個数を追加することが可能
 * Process を追加するときなどに使用
 * デフォルトで0
 
-## PDB_ReadOnly 
+### PDB_ReadOnly 
 * この属性が有効になっているノードおよびその子ノードは，読み取り専用となる
 * Result セクション用
 * デフォルトで1
 
-## PDB_RequireDefaultParam 
+### PDB_RequireDefaultParam 
 * この属性が'無効'になっているノードおよびその子ノードでは，DefaultParam.hでの定義を必要としない
 * Result セクション用
 * デフォルトで1
 
-# 使用例 
+## 使用例 
 ```
 <?xml version='1.0' encoding='UTF-8'?>
 <Session>
