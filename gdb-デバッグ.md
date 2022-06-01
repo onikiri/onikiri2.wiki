@@ -121,7 +121,7 @@
     ```
 ## 実行手順
 
-1. まず Visual Stdio 上で鬼斬を実行する
+1. まず Visual Studio 上で鬼斬を実行する
     * "EmulationWithDebug" mode に正しく指定できていれば、以下の内容のウインドウが開く
     ```
     Onikiri Version 2.9000
@@ -130,7 +130,7 @@
     Waiting for host GDB access...
     ```
 2. 次に gdb を起動する
-    * Visual Stdio Code 上で、左メニューから "実行とデバッグ" → "デバッグの開始" をクリックする
+    * Visual Studio Code 上で、左メニューから "実行とデバッグ" → "デバッグの開始" をクリックする
     * 正しく設定できていれば、鬼斬を実行している Visual Studio のウインドウが、以下の表示になる
     ```
     Onikiri Version 2.9000
