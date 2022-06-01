@@ -4,10 +4,10 @@
 
 ## 前提とする環境
 * 以下の環境を想定する
-    * 鬼斬の実行環境：Windows 上の Visual Stdio
+    * 鬼斬の実行環境：Windows 上の Visual Studio
     * 実行するバイナリの ISA ：RISC-V
     * クロスコンパイラ環境：Windows 上の wsl または Ubuntu
-    * gdb の可視化：Windows または Ubuntu 上の Visual Stdio Code
+    * gdb の可視化：Windows または Ubuntu 上の Visual Studio Code
 
 ## 準備
 ### 鬼斬上でのパラメータ設定
@@ -131,7 +131,7 @@
     ```
 2. 次に gdb を起動する
     * Visual Stdio Code 上で、左メニューから "実行とデバッグ" → "デバッグの開始" をクリックする
-    * 正しく設定できていれば、鬼斬を実行している Visual Stdio のウインドウが、以下の表示になる
+    * 正しく設定できていれば、鬼斬を実行している Visual Studio のウインドウが、以下の表示になる
     ```
     Onikiri Version 2.9000
     Emulator ... initialized.
