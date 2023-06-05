@@ -8,8 +8,8 @@
     * https://github.com/shioyadan/Konata
 
 ## 使い方 
-1. /Session/Environment/Dumper/VisualizationDumper の設定を変更し，ダンプを有効に
-    * 詳細は[[設定/XMLノードのリファレンス/Session/Environment]] の<Dumper>の項を参照
+1. `/Session/Environment/Dumper/VisualizationDumper`の設定を変更し，ダンプを有効に
+    * 詳細は[../設定/XMLノードのリファレンス/Session/Environment](../設定/XMLノードのリファレンス/Session/Environment)の`<Dumper>`の項を参照
     * kanata はGZip圧縮されたファイルをそのまま読み込むことが可能
 2. シミュレーションを実行
     * ログはコア毎に出力される
