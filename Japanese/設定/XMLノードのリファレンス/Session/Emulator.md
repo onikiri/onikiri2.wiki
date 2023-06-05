@@ -26,20 +26,20 @@
  </Emulator>
 ```
 
-# Emulatorノード内各項目の説明 
-## @TargetArchitecture 
+# `Emulator`ノード内各項目の説明 
+## `@TargetArchitecture`
 * 実行対象のターゲット・アーキテクチャを指定する
 * 現在指定可能なのは，以下の2つ
-    * 'AlphaLinux'
+    * `AlphaLinux`
         * Alpha/Linux の実行環境をエミュレーション
-    * 'PPC64Linux'
+    * `PPC64Linux`
         * PowerPC 64bit/Linux の実行環境をエミュレーション
 
-## Converter/@EnableSplitLoadStore 
+## `Converter/@EnableSplitLoadStore`
 * ロード命令やストア命令を，スプリット・ロード・ストアとして処理するか否か
 * 1を指定した場合，各ロード命令やストア命令はアドレス計算とメモリ・アクセス命令に分解される
 
-## Processes/Process 
+## `Processes/Process`
 * プロセスの実行パラメータを設定する
     * このノードでは，パラメータ指定を行った際，元の値を上書きするのではなく，新しいノードが追加される
         * PDB_Array 属性が1になっているノードは，同様の振る舞いを行う
@@ -91,21 +91,21 @@ onikiri2 file0.xml file1.xml
 </Processes>
 ```
 
-## Processes/Process 以下の属性 
+## `Processes/Process` 以下の属性 
 
-* @TargetWorkPath
+* `@TargetWorkPath`
     * ワーク・パスの設定．ターゲットの実行ファイルは，ここで指定したパスをカレント・ディレクトリとして起動される．
-* @TargetBasePath
+* `@TargetBasePath`
     * ターゲットのパス指定を行う際のベースの指定．以下の属性でファイル名を指定する際は，このパスからの相対パスとして扱われる．
-* @Command
+* `@Command`
     * 実行ファイル名の指定
-* @CommandArguments
+* `@CommandArguments`
     * コマンドライン引数
-* @STDIN
+* `@STDIN`
     * 指定したファイルがターゲットの標準入力に入力される．
-* @STDOUT
+* `@STDOUT`
     * 指定したファイルにターゲットの標準出力の内容を出力する．空の場合，ホストの標準出力に出力が行われる．
-* @STDERR
-    * 標準エラーに関する設定．@STDOUTと基本的に同じ．
-* @StackMegaBytes
+* `@STDERR`
+    * 標準エラーに関する設定．`@STDOUT`と基本的に同じ．
+* `@StackMegaBytes`
     * スタック領域のサイズ指定．
