@@ -48,7 +48,7 @@
     ```
 
 ## スクリプトの共通オプション 
-*  -c 設定XMLファイルの指定
+*  `-c` 設定XMLファイルの指定
     *  SampleCfg.xml を指定する場合，以下の様にする
     *  間にスペースは入れない
         ```
@@ -57,10 +57,10 @@
 
 # 設定ファイルの書き方 
 * cfg.sample.xmlをcfg.xmlに変更して，中身を修正
-* ～Patternとある場合，それは全て正規表現
+* `～Pattern`とある場合，それは全て正規表現
 * とりあえず実行を試してみたい場合に，主に書き換える必要があるのは以下の場所
-    * Configuration/BasePath
-    * Input 以下
+    * `Configuration/BasePath`
+    * `Input`以下
 
         ```XML
         <?xml version="1.0" encoding="utf-8"?>
@@ -153,34 +153,34 @@
         </Configuration>
         ```
 
-## Sessionセクションの詳細 
-Parameterでは以下の書式が可能
+## `Session`セクションの詳細 
+`Parameter`では以下の書式が可能
 
-* <Parameter FileName="~">
-    * "~"の部分のファイルを読み込む
+* `<Parameter FileName="~">`
+    * `~`の部分のファイルを読み込む
     * ここで指定されたファイルは一旦workにコピーされ，ジョブではそれが使用される
 
-* <Parameter Option="~">
-    * "~"の部分がコマンドラインオプションとして直接追加
+* `<Parameter Option="~">`
+    * `~`の部分がコマンドラインオプションとして直接追加
 
-* <Parameter Node="~" Value="~">
-    *  "-x Node=Value" の形に展開される
-    * Valueは別に数字で無くてもかまわない
+* `<Parameter Node="~" Value="~">`
+    * `-x Node=Value`の形に展開される
+    * `Value`は別に数字で無くてもかまわない
 
-* <Parameter Node="~" Range="~">
-    *  Rangeの内容を展開し，複数のセッションに展開する
+* `<Parameter Node="~" Range="~">`
+    * `Range`の内容を展開し，複数のセッションに展開する
 
-### Range構文詳細 
-* Range="1,2"
-    * Value="1" と Value="2" のセッションに展開される
+### `Range`構文詳細 
+* `Range="1,2"`
+    * `Value="1"`と`Value="2"`のセッションに展開される
 
-* Range="1-3"
-    * Value="1" と Value="2" と Value="3" のセッションに展開される
+* `Range="1-3"`
+    * `Value="1"`と`Value="2"`と`Value="3"`のセッションに展開される
 
-* Range="[1,2],[3,2]"
-    * Value="1,2" と Value="3,2" のセッションに展開される
+* `Range="[1,2],[3,2]"`
+    * `Value="1,2"`と`Value="3,2"`のセッションに展開される
 
-* 複数のRangeを持つParameterが一つのSession内に複数あった場合，展開された全ての組み合わせのセッションが作られる
+* 複数の`Range`を持つ`Parameter`が一つの`Session`内に複数あった場合，展開された全ての組み合わせのセッションが作られる
 
 # ジョブ投入
 * 設定ファイルを記述した上で，以下のコマンドをサーバーで実行
