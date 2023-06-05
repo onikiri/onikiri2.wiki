@@ -1,7 +1,7 @@
 # dst/設定/XMLノードのリファレンス/Session/Environment.md
-# <Environment> 
+# `<Environment> `
 * 実行パスや出力ファイル，ダンプなどの設定を行う
-* <Environment> は以下の要素を持つ
+* `<Environment>` は以下の要素を持つ
 ```
 <Environment>
   <HostWorkPath/>
@@ -10,53 +10,53 @@
 </Environment>
 ```
 
-# <HostWorkPath> 
-## @Path 
+# `<HostWorkPath>`
+## `@Path`
 * ここで指定したパスをカレントディレクトリとしてシミュレータの起動を行う
 
-## @UseXMLFilePath 
-* 外部のXMLファイルによって1に設定された場合，そのXMLファイルのある場所をカレントディレクトリとして，シミュレータの起動を行う
+## `@UseXMLFilePath`
+* 外部のXMLファイルによって`1`に設定された場合，そのXMLファイルのある場所をカレントディレクトリとして，シミュレータの起動を行う
 
-## @UseSimulatorExecFilePath 
-* 1に設定された場合，シミュレータの実行ファイルがある場所をカレントディレクトリとして，シミュレータの起動を行う
+## `@UseSimulatorExecFilePath`
+* `1`に設定された場合，シミュレータの実行ファイルがある場所をカレントディレクトリとして，シミュレータの起動を行う
 
-# <Dumper> 
+# `<Dumper>`
 * 各種ダンプの設定を行う
 * 以下は共通パラメータ
-### @FileName 
+### `@FileName`
 * 出力先ファイル名
-### @EnableDump 
+### `@EnableDump`
 * ダンプの有効無効
-### @EnableGzip 
+### `@EnableGzip`
 * 出力をGZip圧縮を行うか否か
 * KanataはGZip圧縮されたファイルをそのまま読み込むことが可能
-### @GzipLevel 
+### `@GzipLevel`
 * GZip圧縮を行う際の圧縮レベル
-### @SkipInsns 
+### `@SkipInsns`
 * 指定命令数をスキップしてからダンプを開始
 
-## <TraceDumper> 
+## `<TraceDumper>`
 * 各命令の詳細な実行ログを出力する
 
-### @DefaultDetail 
+### `@DefaultDetail`
 * 出力の詳細レベルを指定
 
-### @DetailRegValue 
+### `@DetailRegValue`
 * レジスタ出力の詳細レベルを指定
 
-## <VisualizationDumper> 
+## `<VisualizationDumper>`
 * ビジュアライザKanata 用のログを出力する
 
-## <CountDumper> 
+## `<CountDumper>`
 * 一定命令毎にIPCを測定し，ファイルに出力する
-### @InsnCountInterval 
+### `@InsnCountInterval`
 * 出力を行う際の命令の間隔を指定
 
-# <OutputXML> 
-## @FileName 
+# `<OutputXML>`
+## `@FileName`
 * シミュレーション結果XMLの出力先を指定
 * 空の場合，標準出力に出力
 
-## @Level 
-* 出力表示の詳細度を[Detail, BasicResult, Minimum] から選択可能
-* とりあえずIPCだけみたい場合などはMinimum を使用すると良い
+## `@Level`
+* 出力表示の詳細度を[`Detail`, `BasicResult`, `Minimum`] から選択可能
+* とりあえずIPCだけみたい場合などは`Minimum`を使用すると良い
